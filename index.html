@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Crop Advisor</title>
+<style>
+    /* ===== Background image settings ===== */
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+
+        /* 🌿 Full-page background image */
+        background-image: url('https://c4.wallpaperflare.com/wallpaper/147/545/208/nature-basket-apples-grapes-wallpaper-preview.jpg'); /* ← Replace with your image URL */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        /* Overlay for readability */
+        background-color: rgba(0, 0, 0, 0.4);
+        background-blend-mode: overlay;
+        color: #fff; /* text color on top of background */
+    }
+
+    h1 { 
+        color: #f1f1f1; 
+        text-align: center;
+    }
+
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: rgba(236, 240, 241, 0.9); /* semi-transparent form background */
+        border-radius: 10px;
+        color: #000;
+    }
+
+    label { display: block; margin-top: 10px; }
+    input, select { 
+        margin-top: 5px; 
+        padding: 5px; 
+        width: 100%; 
+        box-sizing: border-box; 
+        color: #000;
+    }
+
+    button { 
+        margin-top: 15px; 
+        padding: 10px 20px; 
+        width: 100%;
+        cursor: pointer;
+        background-color: #27ae60;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+    }
+    button:hover {
+        background-color: #2ecc71;
+    }
+
+    .output {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 15px;
+        background-color: rgba(236, 240, 241, 0.9); /* semi-transparent output */
+        border-radius: 5px;
+        color: #000;
+    }
+</style>
+</head>
+<body>
+    <h1>Garden Crop Advisor</h1>
+    <form id="gardenForm">
+        <label>Garden Size (m²):
+            <input type="number" id="gardenSize" min="1" required>
+        </label>
+        <label>Sunlight Hours per Day:
+            <input type="number" id="sunlightHours" min="0" max="24" required>
+        </label>
+        <label>Water Available (liters per week):
+            <input type="number" id="waterAvailable" min="0" required>
+        </label>
+        <label>Season:
+            <select id="season" required>
+                <option value="">Select</option>
+                <option value="summer">Summer</option>
+                <option value="winter">Winter</option>
+            </select>
+        </label>
+        <label>Pest Problem:
+            <select id="pestProblem" required>
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </label>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <div class="output" id="output"></div>
+
+    <script>
+        document.getElementById("gardenForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const gardenSize = parseFloat(document.getElementById("gardenSize").value);
+            const sunlightHours = parseFloat(document.getElementById("sunlightHours").value);
+            const waterAvailable = parseFloat(document.getElementById("waterAvailable").value);
+            const season = document.getElementById("season").value.toLowerCase();
+            const pestProblem = document.getElementById("pestProblem").value.toLowerCase();
+
+            if (isNaN(gardenSize) || gardenSize <= 0) { alert("Enter valid garden size."); return; }
+            if (isNaN(sunlightHours) || sunlightHours < 0 || sunlightHours > 24) { alert("Sunlight 0-24."); return; }
+            if (isNaN(waterAvailable) || waterAvailable < 0) { alert("Enter valid water."); return; }
+            if (!["summer","winter"].includes(season)) { alert("Season must be summer/winter."); return; }
+            if (!["yes","no"].includes(pestProblem)) { alert("Pest yes/no."); return; }
+
+            let recommendedCrops = "";
+            if (gardenSize < 5) recommendedCrops = "Herbs and leafy greens";
+            else if (gardenSize >= 5 && sunlightHours >= 6) recommendedCrops = "Tomatoes, carrots, spinach";
+            else recommendedCrops = "Root vegetables and shade-tolerant crops";
+
+            if (waterAvailable < 10) recommendedCrops +=
+                "<br><em>Tip:</em> Water is low—choose drought-tolerant herbs: <strong>rosemary</strong>, <strong>thyme</strong>, <strong>oregano</strong>.";
+            else if (waterAvailable > 30) recommendedCrops +=
+                "<br><em>Tip:</em> Plenty of water—consider: <strong>lettuce</strong>, <strong>spinach</strong>, <strong>cucumbers</strong>.";
+
+            let pestTips = "";
+            if (pestProblem === "yes") pestTips = "<br>Pest control: neem oil, companion planting.";
+
+            const generalTips = "<br>Water & compost: water regularly, add organic compost.";
+
+            document.getElementById("output").innerHTML = `
+                <strong>Recommended Crops:</strong> ${recommendedCrops}
+                ${pestTips}
+                ${generalTips}
+            `;
+        });
+    </script>
+</body>
+</html>
