@@ -1,143 +1,2350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garden Crop Advisor</title>
-<style>
-    /* ===== Background image settings ===== */
-    body {
-        font-family: Arial, sans-serif;
-        padding: 20px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Crop Advisor</title>
+    <style>
+        /* ===== CSS RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        /* 🌿 Full-page background image */
-        background-image: url('https://c4.wallpaperflare.com/wallpaper/147/545/208/nature-basket-apples-grapes-wallpaper-preview.jpg'); /* ← Replace with your image URL */
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
+        /* ===== MAIN BODY & BACKGROUND ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(0, 0, 0, 0.4);
+            background-blend-mode: overlay;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-        /* Overlay for readability */
-        background-color: rgba(0, 0, 0, 0.4);
-        background-blend-mode: overlay;
-        color: #fff; /* text color on top of background */
-    }
+        /* ===== TYPOGRAPHY ===== */
+        h1 {
+            text-align: center;
+            color: #f1f1f1;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            font-size: 2.5rem;
+        }
 
-    h1 { 
-        color: #f1f1f1; 
-        text-align: center;
-    }
+        /* ===== LAYOUT CONTAINERS ===== */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
 
-    form {
-        max-width: 400px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: rgba(236, 240, 241, 0.9); /* semi-transparent form background */
-        border-radius: 10px;
-        color: #000;
-    }
+        /* ===== FORM & COMPONENT STYLES ===== */
+        form, .chatbot, .calculator, .fertilizer-calculator, .statistics {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            color: #000;
+            box-sizing: border-box;
+        }
 
-    label { display: block; margin-top: 10px; }
-    input, select { 
-        margin-top: 5px; 
-        padding: 5px; 
-        width: 100%; 
-        box-sizing: border-box; 
-        color: #000;
-    }
+        form, .calculator, .fertilizer-calculator, .statistics {
+            background-color: rgba(236, 240, 241, 0.95);
+            height: fit-content;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
 
-    button { 
-        margin-top: 15px; 
-        padding: 10px 20px; 
-        width: 100%;
-        cursor: pointer;
-        background-color: #27ae60;
-        border: none;
-        color: white;
-        font-weight: bold;
-        border-radius: 5px;
-    }
-    button:hover {
-        background-color: #2ecc71;
-    }
+        /* ===== CHATBOT COMPONENT ===== */
+        .chatbot {
+            background-color: rgba(255,255,255,0.95);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
 
-    .output {
-        max-width: 400px;
-        margin: 20px auto;
-        padding: 15px;
-        background-color: rgba(236, 240, 241, 0.9); /* semi-transparent output */
-        border-radius: 5px;
-        color: #000;
-    }
-</style>
+        .chatbot h3 {
+            margin-top: 0;
+            text-align: center;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: rgba(250, 250, 250, 0.8);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .chat-input button {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: none;
+            background-color: #27ae60;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chat-input button:hover {
+            background-color: #2ecc71;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input, select {
+            margin-top: 5px;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            color: #000;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button.submit-btn {
+            margin-top: 15px;
+            padding: 12px 20px;
+            width: 100%;
+            cursor: pointer;
+            background-color: #27ae60;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #2ecc71;
+        }
+
+        /* ===== OUTPUT & RESULT DISPLAYS ===== */
+        .output {
+            max-width: 820px;
+            margin: 20px auto 0;
+            padding: 15px;
+            background-color: rgba(236,240,241,0.9);
+            border-radius: 10px;
+            color: #000;
+            box-sizing: border-box;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CHAT BUBBLES ===== */
+        .chat-bubble {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .user-bubble {
+            background-color: #27ae60;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-bubble {
+            background-color: #ecf0f1;
+            color: #000;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .ai-thinking {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        /* ===== STATUS INDICATORS ===== */
+        .server-status {
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            max-width: 820px;
+            width: 100%;
+        }
+
+        .status-online {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        /* ===== CALCULATOR & FERTILIZER COMPONENTS ===== */
+        .calculator h3, .fertilizer-calculator h3, .statistics h3 {
+            margin-top: 0;
+            text-align: center;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .calculator-result, .fertilizer-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            display: none;
+        }
+
+        .calculator-result h4, .fertilizer-result h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .calculator-result p, .fertilizer-result p {
+            margin: 8px 0;
+        }
+
+        .calculator-result strong, .fertilizer-result strong {
+            color: #27ae60;
+        }
+
+        /* ===== SHAPE & PLANT SELECTORS ===== */
+        .calculator-shape-selector, .fertilizer-plant-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .shape-btn, .plant-btn {
+            flex: 1;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .shape-btn.active, .plant-btn.active {
+            background-color: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        /* ===== CALCULATOR INPUT GROUPS ===== */
+        .calculator-inputs, .fertilizer-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .calculator-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calculator-input-group input {
+            flex: 1;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .calculator-actions, .fertilizer-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .calculator-actions button, .fertilizer-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .calculator-actions .calculate-btn, .fertilizer-actions .calculate-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .calculator-actions .calculate-btn:hover, .fertilizer-actions .calculate-btn:hover {
+            background-color: #2ecc71;
+        }
+
+        .calculator-actions .reset-btn, .fertilizer-actions .reset-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .calculator-actions .reset-btn:hover, .fertilizer-actions .reset-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: #27ae60;
+            border-color: #27ae60;
+        }
+
+        /* ===== PAGE MANAGEMENT ===== */
+        .page {
+            display: none;
+            width: 100%;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== PLANT GRID & SELECTION ===== */
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .plant-option {
+            padding: 10px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .plant-option:hover {
+            background-color: #e8f5e9;
+        }
+
+        .plant-option.selected {
+            background-color: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .plant-details {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .plant-details h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        /* ===== FERTILIZER RESULTS GRID ===== */
+        .fertilizer-results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .fertilizer-result-box {
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .fertilizer-result-box h5 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        /* ===== STATISTICS PAGE STYLES ===== */
+        .statistics {
+            max-width: 820px;
+        }
+
+        .statistics-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .statistics-controls select {
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stats-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stats-card h4 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stats-table th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stats-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* ===== YIELD VISUALIZATION ===== */
+        .yield-bar {
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .yield-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .comparison-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 200px;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bar {
+            width: 30px;
+            background-color: #27ae60;
+            border-radius: 3px 3px 0 0;
+            transition: height 0.5s ease;
+        }
+
+        .bar-label {
+            margin-top: 5px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ===== STATISTICS SUMMARY CARDS ===== */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .summary-card h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 10px 0;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* ===== AUTHENTICATION STYLES ===== */
+        .auth-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            max-width: 400px;
+            margin: 50px auto;
+            color: #000;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        /* ===== USER MENU & PROFILE ===== */
+        .user-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* ===== SAVED GARDENS SECTION ===== */
+        .saved-gardens {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .garden-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .garden-item {
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .garden-item:hover {
+            transform: translateX(5px);
+        }
+
+        .save-garden-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .save-garden-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            form, .chatbot, .calculator, .fertilizer-calculator, .statistics {
+                max-width: 100%;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .fertilizer-results-grid, .stats-grid, .stats-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .statistics-controls {
+                flex-direction: column;
+            }
+            
+            .user-menu {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Garden Crop Advisor</h1>
-    <form id="gardenForm">
-        <label>Garden Size (m²):
-            <input type="number" id="gardenSize" min="1" required>
-        </label>
-        <label>Sunlight Hours per Day:
-            <input type="number" id="sunlightHours" min="0" max="24" required>
-        </label>
-        <label>Water Available (liters per week):
-            <input type="number" id="waterAvailable" min="0" required>
-        </label>
-        <label>Season:
-            <select id="season" required>
-                <option value="">Select</option>
-                <option value="summer">Summer</option>
-                <option value="winter">Winter</option>
-            </select>
-        </label>
-        <label>Pest Problem:
-            <select id="pestProblem" required>
-                <option value="">Select</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-            </select>
-        </label>
-        <button type="submit">Get Recommendations</button>
-    </form>
+    <!-- User authentication menu (hidden by default) -->
+    <div class="user-menu" id="userMenu" style="display: none;">
+        <div class="user-info" id="userInfo"></div>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
 
-    <div class="output" id="output"></div>
+    <!-- Main application title -->
+    <h1>Garden Crop Advisor</h1>
+    
+    <!-- Server status indicator -->
+    <div class="server-status">
+        <span class="status-online">✓ AI Assistant: Online & Ready</span> - Smart gardening advice powered by advanced AI technology
+    </div>
+
+    <!-- Authentication container (login/signup forms) -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-form="login">Login</button>
+            <button class="auth-tab" data-form="signup">Sign Up</button>
+        </div>
+        
+        <!-- Login form -->
+        <form class="auth-form" id="loginForm">
+            <h3>Welcome Back!</h3>
+            <label>Email:
+                <input type="email" id="loginEmail" required>
+            </label>
+            <label>Password:
+                <input type="password" id="loginPassword" required>
+            </label>
+            <button type="submit" class="submit-btn">Login</button>
+            <div id="loginMessage" style="color: #e74c3c; text-align: center; margin-top: 10px;"></div>
+        </form>
+
+        <!-- Signup form -->
+        <form class="auth-form" id="signupForm" style="display: none;">
+            <h3>Create Account</h3>
+            <label>Full Name:
+                <input type="text" id="signupName" required>
+            </label>
+            <label>Email:
+                <input type="email" id="signupEmail" required>
+            </label>
+            <label>Password:
+                <input type="password" id="signupPassword" required minlength="6">
+            </label>
+            <button type="submit" class="submit-btn">Create Account</button>
+            <div id="signupMessage" style="color: #27ae60; text-align: center; margin-top: 10px;"></div>
+        </form>
+    </div>
+
+    <!-- Main application content (hidden until authentication) -->
+    <div id="appContent" style="display: none;">
+        <!-- Main navigation between different app sections -->
+        <div class="navigation">
+            <button class="nav-btn active" data-page="advisor">Crop Advisor</button>
+            <button class="nav-btn" data-page="calculator">Area Calculator</button>
+            <button class="nav-btn" data-page="fertilizer">Fertilizer Calculator</button>
+            <button class="nav-btn" data-page="statistics">Yield Statistics</button>
+        </div>
+
+        <!-- Saved gardens section -->
+        <div class="saved-gardens" id="savedGardens">
+            <h3>Your Saved Gardens</h3>
+            <div class="garden-list" id="gardenList">
+                <!-- Dynamic content: saved gardens will appear here -->
+            </div>
+        </div>
+
+        <!-- ===== CROP ADVISOR PAGE ===== -->
+        <div class="page active" id="advisor-page">
+            <div class="container">
+                <!-- Garden information form -->
+                <form id="gardenForm">
+                    <label>Garden Name:
+                        <input type="text" id="gardenName" placeholder="My Backyard Garden">
+                    </label>
+                    <label>Garden Size (m²):
+                        <input type="number" id="gardenSize" min="1" required>
+                    </label>
+                    <label>Sunlight Hours per Day:
+                        <input type="number" id="sunlightHours" min="0" max="24" required>
+                    </label>
+                    <label>Water Available (liters per week):
+                        <input type="number" id="waterAvailable" min="0" required>
+                    </label>
+                    <label>Season:
+                        <select id="season" required>
+                            <option value="">Select</option>
+                            <option value="spring">Spring</option>
+                            <option value="summer">Summer</option>
+                            <option value="fall">Fall</option>
+                            <option value="winter">Winter</option>
+                        </select>
+                    </label>
+                    <label>Pest Problem:
+                        <select id="pestProblem" required>
+                            <option value="">Select</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="submit-btn">Get AI Recommendations</button>
+                    <button type="button" class="save-garden-btn" id="saveGardenBtn">Save This Garden</button>
+                </form>
+
+                <!-- AI Chatbot interface -->
+                <div class="chatbot">
+                    <h3>AI Gardening Assistant</h3>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-bubble ai-bubble">
+                            Hello! I'm your AI Garden Advisor. Fill out the form to get personalized recommendations, or ask me any gardening questions!
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="userMessage" placeholder="Ask about watering, pests, soil, or planting...">
+                        <button id="sendMessage">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results output area -->
+            <div class="output" id="output">
+                <p>Enter your garden details above to receive personalized crop recommendations and AI-powered gardening advice.</p>
+            </div>
+        </div>
+
+        <!-- ===== AREA CALCULATOR PAGE ===== -->
+        <div class="page" id="calculator-page">
+            <div class="container">
+                <div class="calculator">
+                    <h3>Garden Area Calculator</h3>
+                    
+                    <!-- Shape selection buttons -->
+                    <div class="calculator-shape-selector">
+                        <div class="shape-btn active" data-shape="rectangle">Rectangle</div>
+                        <div class="shape-btn" data-shape="circle">Circle</div>
+                        <div class="shape-btn" data-shape="triangle">Triangle</div>
+                    </div>
+                    
+                    <!-- Dynamic input fields based on selected shape -->
+                    <div class="calculator-inputs">
+                        <!-- Rectangle inputs -->
+                        <div id="rectangle-inputs" class="shape-inputs">
+                            <div class="calculator-input-group">
+                                <div>
+                                    <label for="length">Length (m):</label>
+                                    <input type="number" id="length" min="0" step="0.01" placeholder="Enter length">
+                                </div>
+                                <div>
+                                    <label for="width">Width (m):</label>
+                                    <input type="number" id="width" min="0" step="0.01" placeholder="Enter width">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Circle inputs -->
+                        <div id="circle-inputs" class="shape-inputs" style="display: none;">
+                            <div>
+                                <label for="radius">Radius (m):</label>
+                                <input type="number" id="radius" min="0" step="0.01" placeholder="Enter radius">
+                            </div>
+                        </div>
+                        
+                        <!-- Triangle inputs -->
+                        <div id="triangle-inputs" class="shape-inputs" style="display: none;">
+                            <div class="calculator-input-group">
+                                <div>
+                                    <label for="base">Base (m):</label>
+                                    <input type="number" id="base" min="0" step="0.01" placeholder="Enter base">
+                                </div>
+                                <div>
+                                    <label for="height">Height (m):</label>
+                                    <input type="number" id="height" min="0" step="0.01" placeholder="Enter height">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calculator action buttons -->
+                    <div class="calculator-actions">
+                        <button class="calculate-btn" id="calculateArea">Calculate Area</button>
+                        <button class="reset-btn" id="resetCalculator">Reset</button>
+                    </div>
+                    
+                    <!-- Results display area -->
+                    <div class="calculator-result" id="calculatorResult">
+                        <h4>Calculation Results</h4>
+                        <p>Garden Area: <strong id="areaValue">0</strong> m²</p>
+                        <p>Equivalent to: <strong id="equivalentArea">0</strong> ft²</p>
+                        <p id="plantingInfo"></p>
+                    </div>
+                </div>
+
+                <!-- Calculator page chatbot -->
+                <div class="chatbot">
+                    <h3>AI Gardening Assistant</h3>
+                    <div class="chat-messages" id="calculatorChatMessages">
+                        <div class="chat-bubble ai-bubble">
+                            Hello! I'm your AI Garden Advisor. Use the calculator to determine your garden area, then I can help you plan what to plant!
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="calculatorUserMessage" placeholder="Ask about planting based on your garden area...">
+                        <button id="calculatorSendMessage">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FERTILIZER CALCULATOR PAGE ===== -->
+        <div class="page" id="fertilizer-page">
+            <div class="container">
+                <div class="fertilizer-calculator">
+                    <h3>Fertilizer & Planting Calculator</h3>
+                    
+                    <div class="calculator-inputs">
+                        <div>
+                            <label for="gardenArea">Garden Area (m²):</label>
+                            <input type="number" id="gardenArea" min="0" step="0.01" placeholder="Enter garden area">
+                        </div>
+                        
+                        <div>
+                            <label>Select Vegetable to Grow:</label>
+                            <div class="plant-grid" id="plantGrid">
+                                <!-- Dynamic content: plant options will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Plant details display (shown when plant is selected) -->
+                        <div class="plant-details" id="plantDetails">
+                            <h4 id="selectedPlantName">Plant Name</h4>
+                            <p id="selectedPlantDescription">Plant description will appear here.</p>
+                            <p><strong>Spacing:</strong> <span id="selectedPlantSpacing">0</span> cm between plants</p>
+                            <p><strong>Avg Yield:</strong> <span id="selectedPlantYield">0</span> kg per plant</p>
+                            <p><strong>Fertilizer Rate:</strong> <span id="selectedPlantFertilizer">0</span> g/m²</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Fertilizer calculator action buttons -->
+                    <div class="fertilizer-actions">
+                        <button class="calculate-btn" id="calculateFertilizer">Calculate</button>
+                        <button class="reset-btn" id="resetFertilizer">Reset</button>
+                    </div>
+                    
+                    <!-- Fertilizer calculation results -->
+                    <div class="fertilizer-result" id="fertilizerResult">
+                        <h4>Calculation Results</h4>
+                        <div class="fertilizer-results-grid">
+                            <div class="fertilizer-result-box">
+                                <h5>Planting Capacity</h5>
+                                <p>Total Plants: <strong id="totalPlants">0</strong></p>
+                                <p>Plants per Row: <strong id="plantsPerRow">0</strong></p>
+                                <p>Number of Rows: <strong id="numberOfRows">0</strong></p>
+                            </div>
+                            <div class="fertilizer-result-box">
+                                <h5>Yield Estimation</h5>
+                                <p>Total Yield: <strong id="totalYield">0</strong> kg</p>
+                                <p>Weekly Harvest: <strong id="weeklyHarvest">0</strong> kg</p>
+                            </div>
+                            <div class="fertilizer-result-box">
+                                <h5>Fertilizer Requirements</h5>
+                                <p>Total Fertilizer: <strong id="totalFertilizer">0</strong> g</p>
+                                <p>Monthly Application: <strong id="monthlyFertilizer">0</strong> g</p>
+                            </div>
+                            <div class="fertilizer-result-box">
+                                <h5>Garden Layout</h5>
+                                <p>Garden Area: <strong id="resultGardenArea">0</strong> m²</p>
+                                <p>Plant Spacing: <strong id="resultPlantSpacing">0</strong> cm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fertilizer page chatbot -->
+                <div class="chatbot">
+                    <h3>AI Gardening Assistant</h3>
+                    <div class="chat-messages" id="fertilizerChatMessages">
+                        <div class="chat-bubble ai-bubble">
+                            Hello! I'm your AI Garden Advisor. Use the fertilizer calculator to plan your planting and estimate your harvest!
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="fertilizerUserMessage" placeholder="Ask about fertilizer or planting strategies...">
+                        <button id="fertilizerSendMessage">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== STATISTICS PAGE ===== -->
+        <div class="page" id="statistics-page">
+            <div class="statistics">
+                <h3>Yield Statistics & Plant Performance</h3>
+                
+                <!-- Statistics controls for sorting and filtering -->
+                <div class="statistics-controls">
+                    <select id="sortBy">
+                        <option value="yieldPerSqm">Sort by Yield (kg/m²)</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="spaceEfficiency">Sort by Space Efficiency</option>
+                    </select>
+                    <select id="filterBy">
+                        <option value="all">All Plants</option>
+                        <option value="highYield">High Yield (>5 kg/m²)</option>
+                        <option value="mediumYield">Medium Yield (2-5 kg/m²)</option>
+                        <option value="lowYield">Low Yield (<2 kg/m²)</option>
+                    </select>
+                </div>
+                
+                <!-- Summary statistics cards -->
+                <div class="stats-summary">
+                    <div class="summary-card">
+                        <h4>Highest Yield</h4>
+                        <div class="summary-value" id="highestYield">0 kg/m²</div>
+                        <div class="summary-label" id="highestYieldPlant">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Most Efficient</h4>
+                        <div class="summary-value" id="mostEfficient">0 plants/m²</div>
+                        <div class="summary-label" id="mostEfficientPlant">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Yield</h4>
+                        <div class="summary-value" id="averageYield">0 kg/m²</div>
+                        <div class="summary-label">Across all plants</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Best Value</h4>
+                        <div class="summary-value" id="bestValue">0 kg/fertilizer</div>
+                        <div class="summary-label" id="bestValuePlant">-</div>
+                    </div>
+                </div>
+                
+                <!-- Yield comparison chart -->
+                <div class="chart-container">
+                    <div class="chart-title">Yield per Square Meter Comparison</div>
+                    <div class="comparison-chart" id="yieldChart">
+                        <!-- Dynamic content: chart bars will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Statistics tables grid -->
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h4>Yield Efficiency Rankings</h4>
+                        <table class="stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Plant</th>
+                                    <th>Yield (kg/m²)</th>
+                                    <th>Efficiency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yieldTable">
+                                <!-- Dynamic content: table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h4>Space Utilization</h4>
+                        <table class="stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Plant</th>
+                                    <th>Plants/m²</th>
+                                    <th>Space Use</th>
+                                </tr>
+                            </thead>
+                            <tbody id="spaceTable">
+                                <!-- Dynamic content: table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Fertilizer efficiency table -->
+                <div class="stats-card">
+                    <h4>Fertilizer Efficiency</h4>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Plant</th>
+                                <th>Fertilizer (g/m²)</th>
+                                <th>Yield/Fertilizer</th>
+                                <th>Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fertilizerTable">
+                            <!-- Dynamic content: table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
-        document.getElementById("gardenForm").addEventListener("submit", function(e) {
+        /**
+         * GARDEN CROP ADVISOR - MAIN APPLICATION
+         * 
+         * This application provides comprehensive gardening assistance including:
+         * - AI-powered crop recommendations
+         * - Garden area and fertilizer calculators
+         * - Plant yield statistics and analysis
+         * - User account management with garden saving
+         * - Multi-page navigation system
+         * 
+         * @version 1.0
+         * @author Garden Crop Advisor Team
+         */
+
+        // ===== PLANT DATABASE =====
+        // Comprehensive database of plants with growth characteristics and requirements
+        const plantDatabase = [
+            {
+                id: "tomato",
+                name: "Tomato",
+                description: "Popular fruiting vegetable, requires full sun and regular watering.",
+                spacing: 60, // cm between plants
+                yield: 3.5, // kg per plant
+                fertilizer: 50, // g per m²
+                color: "#e74c3c",
+                season: "summer",
+                daysToHarvest: 70
+            },
+            {
+                id: "carrot",
+                name: "Carrot",
+                description: "Root vegetable, grows best in loose, sandy soil.",
+                spacing: 8, // cm between plants
+                yield: 0.1, // kg per plant
+                fertilizer: 30, // g per m²
+                color: "#e67e22",
+                season: "spring,fall",
+                daysToHarvest: 75
+            },
+            {
+                id: "lettuce",
+                name: "Lettuce",
+                description: "Leafy green, fast-growing and perfect for salads.",
+                spacing: 30, // cm between plants
+                yield: 0.3, // kg per plant
+                fertilizer: 25, // g per m²
+                color: "#27ae60",
+                season: "spring,fall",
+                daysToHarvest: 45
+            },
+            {
+                id: "cucumber",
+                name: "Cucumber",
+                description: "Vining plant, needs support and plenty of water.",
+                spacing: 45, // cm between plants
+                yield: 2.0, // kg per plant
+                fertilizer: 40, // g per m²
+                color: "#2ecc71",
+                season: "summer",
+                daysToHarvest: 60
+            },
+            {
+                id: "pepper",
+                name: "Bell Pepper",
+                description: "Warm-season crop, requires consistent temperatures.",
+                spacing: 45, // cm between plants
+                yield: 0.8, // kg per plant
+                fertilizer: 45, // g per m²
+                color: "#f1c40f",
+                season: "summer",
+                daysToHarvest: 75
+            },
+            {
+                id: "zucchini",
+                name: "Zucchini",
+                description: "Summer squash, very productive in the right conditions.",
+                spacing: 90, // cm between plants
+                yield: 3.0, // kg per plant
+                fertilizer: 50, // g per m²
+                color: "#3498db",
+                season: "summer",
+                daysToHarvest: 55
+            },
+            {
+                id: "beans",
+                name: "Green Beans",
+                description: "Legume, fixes nitrogen in soil and easy to grow.",
+                spacing: 15, // cm between plants
+                yield: 0.2, // kg per plant
+                fertilizer: 20, // g per m²
+                color: "#9b59b6",
+                season: "spring,summer",
+                daysToHarvest: 60
+            },
+            {
+                id: "spinach",
+                name: "Spinach",
+                description: "Nutrient-rich leafy green, grows well in cool weather.",
+                spacing: 15, // cm between plants
+                yield: 0.15, // kg per plant
+                fertilizer: 25, // g per m²
+                color: "#1abc9c",
+                season: "spring,fall",
+                daysToHarvest: 40
+            }
+        ];
+
+        // ===== USER MANAGEMENT SYSTEM =====
+        /**
+         * Handles user authentication, registration, and garden data persistence
+         * Uses localStorage for data storage (in a real app, this would connect to a backend)
+         */
+        class UserManager {
+            constructor() {
+                this.currentUser = null;
+                // Load users from localStorage or initialize empty object
+                this.users = JSON.parse(localStorage.getItem('gardenUsers')) || {};
+                this.checkAutoLogin();
+            }
+
+            /**
+             * Register a new user account
+             * @param {string} name - User's full name
+             * @param {string} email - User's email address
+             * @param {string} password - User's password (in real app, this would be hashed)
+             * @returns {Object} Result object with success status and message
+             */
+            signup(name, email, password) {
+                // Check if email already exists
+                if (this.users[email]) {
+                    return { success: false, message: 'Email already exists' };
+                }
+
+                // Create new user object
+                this.users[email] = {
+                    name: name,
+                    email: email,
+                    password: password, // In real app, hash this!
+                    gardens: [],
+                    createdAt: new Date().toISOString()
+                };
+
+                this.saveUsers();
+                return { success: true, message: 'Account created successfully!' };
+            }
+
+            /**
+             * Authenticate user login
+             * @param {string} email - User's email address
+             * @param {string} password - User's password
+             * @returns {Object} Result object with success status and message
+             */
+            login(email, password) {
+                const user = this.users[email];
+                // Check if user exists and password matches
+                if (!user || user.password !== password) {
+                    return { success: false, message: 'Invalid email or password' };
+                }
+
+                this.currentUser = user;
+                // Save login state for auto-login on next visit
+                localStorage.setItem('currentUser', email);
+                return { success: true, message: 'Login successful!' };
+            }
+
+            /**
+             * Log out current user and clear session
+             */
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                this.updateUI();
+            }
+
+            /**
+             * Check if user was previously logged in for auto-login
+             */
+            checkAutoLogin() {
+                const savedEmail = localStorage.getItem('currentUser');
+                if (savedEmail && this.users[savedEmail]) {
+                    this.currentUser = this.users[savedEmail];
+                    this.updateUI();
+                }
+            }
+
+            /**
+             * Save garden data for current user
+             * @param {Object} gardenData - Garden information object
+             * @returns {boolean} Success status
+             */
+            saveGarden(gardenData) {
+                if (!this.currentUser) return false;
+
+                const garden = {
+                    id: Date.now().toString(),
+                    name: gardenData.name || 'Unnamed Garden',
+                    data: gardenData,
+                    created: new Date().toISOString(),
+                    lastModified: new Date().toISOString()
+                };
+
+                this.currentUser.gardens.push(garden);
+                this.saveUsers();
+                return true;
+            }
+
+            /**
+             * Get all gardens for current user
+             * @returns {Array} Array of garden objects
+             */
+            getGardens() {
+                return this.currentUser ? this.currentUser.gardens : [];
+            }
+
+            /**
+             * Delete a specific garden by ID
+             * @param {string} gardenId - Unique garden identifier
+             * @returns {boolean} Success status
+             */
+            deleteGarden(gardenId) {
+                if (!this.currentUser) return false;
+
+                this.currentUser.gardens = this.currentUser.gardens.filter(
+                    garden => garden.id !== gardenId
+                );
+                this.saveUsers();
+                return true;
+            }
+
+            /**
+             * Persist user data to localStorage
+             */
+            saveUsers() {
+                localStorage.setItem('gardenUsers', JSON.stringify(this.users));
+            }
+
+            /**
+             * Update UI based on authentication state
+             */
+            updateUI() {
+                const authContainer = document.getElementById('authContainer');
+                const appContent = document.getElementById('appContent');
+                const userMenu = document.getElementById('userMenu');
+                const userInfo = document.getElementById('userInfo');
+
+                if (this.currentUser) {
+                    // User is logged in - show app content
+                    authContainer.style.display = 'none';
+                    appContent.style.display = 'block';
+                    userMenu.style.display = 'flex';
+                    userInfo.textContent = `Welcome, ${this.currentUser.name}`;
+                    this.loadSavedGardens();
+                } else {
+                    // User is not logged in - show authentication forms
+                    authContainer.style.display = 'block';
+                    appContent.style.display = 'none';
+                    userMenu.style.display = 'none';
+                }
+            }
+
+            /**
+             * Load and display user's saved gardens
+             */
+            loadSavedGardens() {
+                const gardenList = document.getElementById('gardenList');
+                const savedGardens = document.getElementById('savedGardens');
+                const gardens = this.getGardens();
+
+                // Hide section if no gardens exist
+                if (gardens.length === 0) {
+                    savedGardens.style.display = 'none';
+                    return;
+                }
+
+                // Show section and populate garden list
+                savedGardens.style.display = 'block';
+                gardenList.innerHTML = '';
+
+                gardens.forEach(garden => {
+                    const gardenItem = document.createElement('div');
+                    gardenItem.className = 'garden-item';
+                    gardenItem.innerHTML = `
+                        <strong>${garden.name}</strong>
+                        <div style="font-size: 12px; color: #7f8c8d;">
+                            ${garden.data.gardenSize}m² • ${new Date(garden.created).toLocaleDateString()}
+                        </div>
+                        <button onclick="userManager.loadGarden('${garden.id}')" style="background: #27ae60; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-top: 5px; cursor: pointer;">Load</button>
+                        <button onclick="userManager.deleteGarden('${garden.id}')" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-top: 5px; cursor: pointer; margin-left: 5px;">Delete</button>
+                    `;
+                    gardenList.appendChild(gardenItem);
+                });
+            }
+
+            /**
+             * Load a specific garden into the form
+             * @param {string} gardenId - Unique garden identifier
+             */
+            loadGarden(gardenId) {
+                const garden = this.currentUser.gardens.find(g => g.id === gardenId);
+                if (!garden) return;
+
+                // Populate the form with saved data
+                document.getElementById('gardenName').value = garden.name;
+                document.getElementById('gardenSize').value = garden.data.gardenSize;
+                document.getElementById('sunlightHours').value = garden.data.sunlightHours;
+                document.getElementById('waterAvailable').value = garden.data.waterAvailable;
+                document.getElementById('season').value = garden.data.season;
+                document.getElementById('pestProblem').value = garden.data.pestProblem;
+
+                // Switch to advisor page
+                document.querySelector('[data-page="advisor"]').click();
+
+                alert(`Loaded garden: ${garden.name}`);
+            }
+        }
+
+        // ===== APPLICATION INITIALIZATION =====
+        // Initialize User Manager - handles authentication and data persistence
+        const userManager = new UserManager();
+
+        // ===== AUTHENTICATION FORM HANDLING =====
+        // Tab switching between login and signup forms
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const formType = tab.getAttribute('data-form');
+                
+                // Update active tab visual state
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding form
+                document.getElementById('loginForm').style.display = formType === 'login' ? 'block' : 'none';
+                document.getElementById('signupForm').style.display = formType === 'signup' ? 'block' : 'none';
+            });
+        });
+
+        // Login form submission handler
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const result = userManager.login(email, password);
+            document.getElementById('loginMessage').textContent = result.message;
+            
+            if (result.success) {
+                userManager.updateUI();
+            }
+        });
+
+        // Signup form submission handler
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            const result = userManager.signup(name, email, password);
+            document.getElementById('signupMessage').textContent = result.message;
+            
+            if (result.success) {
+                // Auto-login after successful signup
+                userManager.login(email, password);
+                userManager.updateUI();
+            }
+        });
+
+        // Logout button handler
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            userManager.logout();
+        });
+
+        // Save garden button handler
+        document.getElementById('saveGardenBtn').addEventListener('click', () => {
+            if (!userManager.currentUser) {
+                alert('Please login to save gardens');
+                return;
+            }
+
+            // Collect garden data from form
+            const gardenData = {
+                name: document.getElementById('gardenName').value || 'My Garden',
+                gardenSize: document.getElementById('gardenSize').value,
+                sunlightHours: document.getElementById('sunlightHours').value,
+                waterAvailable: document.getElementById('waterAvailable').value,
+                season: document.getElementById('season').value,
+                pestProblem: document.getElementById('pestProblem').value
+            };
+
+            const success = userManager.saveGarden(gardenData);
+            if (success) {
+                alert('Garden saved successfully!');
+                userManager.loadSavedGardens();
+            } else {
+                alert('Error saving garden');
+            }
+        });
+
+        // ===== PAGE NAVIGATION SYSTEM =====
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page');
+        
+        // Set up navigation between application pages
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetPage = button.getAttribute('data-page');
+                
+                // Update active navigation button
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show target page and hide others
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === `${targetPage}-page`) {
+                        page.classList.add('active');
+                        
+                        // If statistics page is selected, update statistics display
+                        if (targetPage === 'statistics') {
+                            updateStatistics();
+                        }
+                    }
+                });
+            });
+        });
+
+        // ===== STATISTICS FUNCTIONALITY =====
+        /**
+         * Calculate plant statistics for yield analysis and efficiency rankings
+         * @param {Object} plant - Plant object from database
+         * @returns {Object} Calculated statistics including yield per square meter and efficiency metrics
+         */
+        function calculatePlantStats(plant) {
+            const plantSpacingM = plant.spacing / 100; // Convert cm to meters
+            const plantsPerSqm = 1 / (plantSpacingM * plantSpacingM); // Calculate planting density
+            const yieldPerSqm = plantsPerSqm * plant.yield; // Total yield per square meter
+            const yieldPerFertilizer = yieldPerSqm / plant.fertilizer; // Efficiency metric
+            
+            return {
+                plantsPerSqm: plantsPerSqm,
+                yieldPerSqm: yieldPerSqm,
+                yieldPerFertilizer: yieldPerFertilizer,
+                spaceEfficiency: plantsPerSqm * plant.yield // Higher is better
+            };
+        }
+
+        /**
+         * Update statistics page with current plant data, applying filters and sorting
+         */
+        function updateStatistics() {
+            // Calculate stats for all plants in the database
+            const plantStats = plantDatabase.map(plant => {
+                const stats = calculatePlantStats(plant);
+                return {
+                    ...plant,
+                    ...stats
+                };
+            });
+
+            // Get current sort and filter values from UI
+            const sortBy = document.getElementById('sortBy').value;
+            const filterBy = document.getElementById('filterBy').value;
+            
+            // Apply filters based on user selection
+            let filteredPlants = [...plantStats];
+            if (filterBy === 'highYield') {
+                filteredPlants = filteredPlants.filter(p => p.yieldPerSqm > 5);
+            } else if (filterBy === 'mediumYield') {
+                filteredPlants = filteredPlants.filter(p => p.yieldPerSqm >= 2 && p.yieldPerSqm <= 5);
+            } else if (filterBy === 'lowYield') {
+                filteredPlants = filteredPlants.filter(p => p.yieldPerSqm < 2);
+            }
+            
+            // Sort plants based on selected criteria
+            filteredPlants.sort((a, b) => {
+                if (sortBy === 'yieldPerSqm') {
+                    return b.yieldPerSqm - a.yieldPerSqm; // Descending order
+                } else if (sortBy === 'name') {
+                    return a.name.localeCompare(b.name); // Alphabetical order
+                } else if (sortBy === 'spaceEfficiency') {
+                    return b.spaceEfficiency - a.spaceEfficiency; // Descending order
+                }
+                return 0;
+            });
+
+            // Update all statistics display components
+            updateSummaryCards(plantStats);
+            updateYieldChart(filteredPlants);
+            updateYieldTable(filteredPlants);
+            updateSpaceTable(filteredPlants);
+            updateFertilizerTable(filteredPlants);
+        }
+
+        /**
+         * Update summary statistics cards with key metrics
+         * @param {Array} plants - Array of plant objects with calculated statistics
+         */
+        function updateSummaryCards(plants) {
+            // Find plant with highest yield per square meter
+            const highestYieldPlant = plants.reduce((max, plant) => 
+                plant.yieldPerSqm > max.yieldPerSqm ? plant : max, plants[0]);
+            document.getElementById('highestYield').textContent = 
+                `${highestYieldPlant.yieldPerSqm.toFixed(2)} kg/m²`;
+            document.getElementById('highestYieldPlant').textContent = highestYieldPlant.name;
+            
+            // Find most space-efficient plant (most plants per square meter)
+            const mostEfficientPlant = plants.reduce((max, plant) => 
+                plant.plantsPerSqm > max.plantsPerSqm ? plant : max, plants[0]);
+            document.getElementById('mostEfficient').textContent = 
+                `${mostEfficientPlant.plantsPerSqm.toFixed(1)} plants/m²`;
+            document.getElementById('mostEfficientPlant').textContent = mostEfficientPlant.name;
+            
+            // Calculate average yield across all plants
+            const avgYield = plants.reduce((sum, plant) => sum + plant.yieldPerSqm, 0) / plants.length;
+            document.getElementById('averageYield').textContent = `${avgYield.toFixed(2)} kg/m²`;
+            
+            // Find plant with best yield-to-fertilizer ratio
+            const bestValuePlant = plants.reduce((max, plant) => 
+                plant.yieldPerFertilizer > max.yieldPerFertilizer ? plant : max, plants[0]);
+            document.getElementById('bestValue').textContent = 
+                `${bestValuePlant.yieldPerFertilizer.toFixed(3)} kg/g`;
+            document.getElementById('bestValuePlant').textContent = bestValuePlant.name;
+        }
+
+        /**
+         * Create and update yield comparison chart
+         * @param {Array} plants - Array of filtered and sorted plant objects
+         */
+        function updateYieldChart(plants) {
+            const chart = document.getElementById('yieldChart');
+            chart.innerHTML = '';
+            
+            // Find maximum yield for scaling chart bars
+            const maxYield = Math.max(...plants.map(p => p.yieldPerSqm));
+            
+            // Create chart bar for each plant
+            plants.forEach(plant => {
+                const barHeight = (plant.yieldPerSqm / maxYield) * 180; // 180px max height
+                
+                const barContainer = document.createElement('div');
+                barContainer.className = 'chart-bar';
+                
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = `${barHeight}px`;
+                bar.style.backgroundColor = plant.color;
+                
+                const label = document.createElement('div');
+                label.className = 'bar-label';
+                label.textContent = plant.name;
+                
+                barContainer.appendChild(bar);
+                barContainer.appendChild(label);
+                chart.appendChild(barContainer);
+            });
+        }
+
+        /**
+         * Update yield efficiency table with plant data
+         * @param {Array} plants - Array of filtered and sorted plant objects
+         */
+        function updateYieldTable(plants) {
+            const table = document.getElementById('yieldTable');
+            table.innerHTML = '';
+            
+            plants.forEach(plant => {
+                const row = document.createElement('tr');
+                
+                // Calculate efficiency percentage relative to maximum yield
+                const maxYield = Math.max(...plants.map(p => p.yieldPerSqm));
+                const efficiency = (plant.yieldPerSqm / maxYield) * 100;
+                
+                row.innerHTML = `
+                    <td>${plant.name}</td>
+                    <td>${plant.yieldPerSqm.toFixed(2)} kg</td>
+                    <td>
+                        <div class="yield-bar">
+                            <div class="yield-fill" style="width: ${efficiency}%; background-color: ${plant.color};"></div>
+                        </div>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+
+        /**
+         * Update space utilization table with plant data
+         * @param {Array} plants - Array of filtered and sorted plant objects
+         */
+        function updateSpaceTable(plants) {
+            const table = document.getElementById('spaceTable');
+            table.innerHTML = '';
+            
+            plants.forEach(plant => {
+                const row = document.createElement('tr');
+                
+                // Calculate space usage percentage relative to maximum plants per square meter
+                const maxPlants = Math.max(...plants.map(p => p.plantsPerSqm));
+                const spaceUsage = (plant.plantsPerSqm / maxPlants) * 100;
+                
+                row.innerHTML = `
+                    <td>${plant.name}</td>
+                    <td>${plant.plantsPerSqm.toFixed(1)}</td>
+                    <td>
+                        <div class="yield-bar">
+                            <div class="yield-fill" style="width: ${spaceUsage}%; background-color: ${plant.color};"></div>
+                        </div>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+
+        /**
+         * Update fertilizer efficiency table with plant data
+         * @param {Array} plants - Array of filtered and sorted plant objects
+         */
+        function updateFertilizerTable(plants) {
+            const table = document.getElementById('fertilizerTable');
+            table.innerHTML = '';
+            
+            plants.forEach(plant => {
+                const row = document.createElement('tr');
+                
+                // Calculate efficiency percentage relative to maximum fertilizer efficiency
+                const maxEfficiency = Math.max(...plants.map(p => p.yieldPerFertilizer));
+                const efficiency = (plant.yieldPerFertilizer / maxEfficiency) * 100;
+                
+                row.innerHTML = `
+                    <td>${plant.name}</td>
+                    <td>${plant.fertilizer} g</td>
+                    <td>${plant.yieldPerFertilizer.toFixed(3)} kg/g</td>
+                    <td>
+                        <div class="yield-bar">
+                            <div class="yield-fill" style="width: ${efficiency}%; background-color: ${plant.color};"></div>
+                        </div>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+
+        // ===== FERTILIZER CALCULATOR INITIALIZATION =====
+        // Initialize plant selection grid in fertilizer calculator
+        const plantGrid = document.getElementById('plantGrid');
+        plantDatabase.forEach(plant => {
+            const plantOption = document.createElement('div');
+            plantOption.className = 'plant-option';
+            plantOption.setAttribute('data-plant-id', plant.id);
+            plantOption.innerHTML = `
+                <div style="font-size: 24px; color: ${plant.color}">🌱</div>
+                <div>${plant.name}</div>
+            `;
+            plantGrid.appendChild(plantOption);
+        });
+
+        // Plant selection functionality
+        const plantOptions = document.querySelectorAll('.plant-option');
+        const plantDetails = document.getElementById('plantDetails');
+        const selectedPlantName = document.getElementById('selectedPlantName');
+        const selectedPlantDescription = document.getElementById('selectedPlantDescription');
+        const selectedPlantSpacing = document.getElementById('selectedPlantSpacing');
+        const selectedPlantYield = document.getElementById('selectedPlantYield');
+        const selectedPlantFertilizer = document.getElementById('selectedPlantFertilizer');
+        
+        let selectedPlant = null;
+        
+        // Set up plant selection event handlers
+        plantOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const plantId = option.getAttribute('data-plant-id');
+                selectedPlant = plantDatabase.find(p => p.id === plantId);
+                
+                // Update selected plant UI
+                plantOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                
+                // Update plant details display
+                selectedPlantName.textContent = selectedPlant.name;
+                selectedPlantDescription.textContent = selectedPlant.description;
+                selectedPlantSpacing.textContent = selectedPlant.spacing;
+                selectedPlantYield.textContent = selectedPlant.yield;
+                selectedPlantFertilizer.textContent = selectedPlant.fertilizer;
+                
+                // Show plant details section
+                plantDetails.style.display = 'block';
+            });
+        });
+
+        // ===== FERTILIZER CALCULATOR FUNCTIONALITY =====
+        const calculateFertilizerBtn = document.getElementById('calculateFertilizer');
+        const resetFertilizerBtn = document.getElementById('resetFertilizer');
+        const fertilizerResult = document.getElementById('fertilizerResult');
+        
+        // Fertilizer calculation handler
+        calculateFertilizerBtn.addEventListener('click', () => {
+            const gardenArea = parseFloat(document.getElementById('gardenArea').value) || 0;
+            
+            // Validation checks
+            if (!selectedPlant) {
+                alert('Please select a plant first!');
+                return;
+            }
+            
+            if (gardenArea <= 0) {
+                alert('Please enter a valid garden area!');
+                return;
+            }
+            
+            // Calculate planting capacity based on plant spacing
+            const plantSpacingM = selectedPlant.spacing / 100; // Convert cm to meters
+            const plantsPerSquareMeter = 1 / (plantSpacingM * plantSpacingM);
+            const totalPlants = Math.floor(gardenArea * plantsPerSquareMeter);
+            
+            // Calculate garden layout (assuming square garden for simplicity)
+            const gardenSide = Math.sqrt(gardenArea);
+            const plantsPerRow = Math.floor(gardenSide / plantSpacingM);
+            const numberOfRows = Math.floor(totalPlants / plantsPerRow);
+            
+            // Calculate yield estimates
+            const totalYield = totalPlants * selectedPlant.yield;
+            const weeklyHarvest = totalYield / 12; // Assuming 12-week harvest period
+            
+            // Calculate fertilizer requirements
+            const totalFertilizer = gardenArea * selectedPlant.fertilizer;
+            const monthlyFertilizer = totalFertilizer / 4; // Assuming 4-month growing season
+            
+            // Update results display
+            document.getElementById('totalPlants').textContent = totalPlants;
+            document.getElementById('plantsPerRow').textContent = plantsPerRow;
+            document.getElementById('numberOfRows').textContent = numberOfRows;
+            document.getElementById('totalYield').textContent = totalYield.toFixed(2);
+            document.getElementById('weeklyHarvest').textContent = weeklyHarvest.toFixed(2);
+            document.getElementById('totalFertilizer').textContent = totalFertilizer.toFixed(2);
+            document.getElementById('monthlyFertilizer').textContent = monthlyFertilizer.toFixed(2);
+            document.getElementById('resultGardenArea').textContent = gardenArea.toFixed(2);
+            document.getElementById('resultPlantSpacing').textContent = selectedPlant.spacing;
+            
+            // Show results section
+            fertilizerResult.style.display = 'block';
+        });
+        
+        // Fertilizer calculator reset handler
+        resetFertilizerBtn.addEventListener('click', () => {
+            // Clear inputs
+            document.getElementById('gardenArea').value = '';
+            
+            // Reset plant selection
+            plantOptions.forEach(opt => opt.classList.remove('selected'));
+            plantDetails.style.display = 'none';
+            selectedPlant = null;
+            
+            // Hide results
+            fertilizerResult.style.display = 'none';
+        });
+
+        // ===== AREA CALCULATOR FUNCTIONALITY =====
+        const shapeButtons = document.querySelectorAll('.shape-btn');
+        const shapeInputs = document.querySelectorAll('.shape-inputs');
+        const calculateBtn = document.getElementById('calculateArea');
+        const resetBtn = document.getElementById('resetCalculator');
+        const calculatorResult = document.getElementById('calculatorResult');
+        const areaValue = document.getElementById('areaValue');
+        const equivalentArea = document.getElementById('equivalentArea');
+        const plantingInfo = document.getElementById('plantingInfo');
+        
+        // Shape selection handler
+        shapeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const shape = button.getAttribute('data-shape');
+                
+                // Update active shape button
+                shapeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show corresponding input fields
+                shapeInputs.forEach(input => input.style.display = 'none');
+                document.getElementById(`${shape}-inputs`).style.display = 'block';
+            });
+        });
+        
+        // Area calculation handler
+        calculateBtn.addEventListener('click', () => {
+            const activeShape = document.querySelector('.shape-btn.active').getAttribute('data-shape');
+            let area = 0;
+            
+            // Calculate area based on selected shape
+            switch(activeShape) {
+                case 'rectangle':
+                    const length = parseFloat(document.getElementById('length').value) || 0;
+                    const width = parseFloat(document.getElementById('width').value) || 0;
+                    area = length * width;
+                    break;
+                    
+                case 'circle':
+                    const radius = parseFloat(document.getElementById('radius').value) || 0;
+                    area = Math.PI * radius * radius;
+                    break;
+                    
+                case 'triangle':
+                    const base = parseFloat(document.getElementById('base').value) || 0;
+                    const height = parseFloat(document.getElementById('height').value) || 0;
+                    area = 0.5 * base * height;
+                    break;
+            }
+            
+            // Update results display
+            areaValue.textContent = area.toFixed(2);
+            equivalentArea.textContent = (area * 10.7639).toFixed(2); // Convert m² to ft²
+            
+            // Provide planting suggestions based on area size
+            if (area > 0) {
+                let suggestion = "";
+                if (area < 5) {
+                    suggestion = "Perfect for container gardening! Try herbs, salad greens, or cherry tomatoes.";
+                } else if (area < 15) {
+                    suggestion = "Great for a small vegetable garden! Consider tomatoes, peppers, beans, and leafy greens.";
+                } else if (area < 30) {
+                    suggestion = "You have space for a diverse garden! Try a mix of vegetables, herbs, and maybe some flowers for pollinators.";
+                } else {
+                    suggestion = "You have plenty of space! Consider crop rotation, fruit bushes, or even a small greenhouse.";
+                }
+                plantingInfo.textContent = suggestion;
+            } else {
+                plantingInfo.textContent = "";
+            }
+            
+            // Show results section
+            calculatorResult.style.display = 'block';
+        });
+        
+        // Area calculator reset handler
+        resetBtn.addEventListener('click', () => {
+            // Clear all inputs
+            document.querySelectorAll('.shape-inputs input').forEach(input => {
+                input.value = '';
+            });
+            
+            // Hide results
+            calculatorResult.style.display = 'none';
+            
+            // Reset to rectangle shape (default)
+            shapeButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-shape="rectangle"]').classList.add('active');
+            
+            shapeInputs.forEach(input => input.style.display = 'none');
+            document.getElementById('rectangle-inputs').style.display = 'block';
+        });
+
+        // ===== AI ASSISTANT SYSTEM =====
+        /**
+         * Unified AI Assistant for providing gardening advice across all application pages
+         * Maintains conversation history and provides context-aware responses
+         */
+        class AIAssistant {
+            constructor() {
+                this.conversationHistory = [];
+                this.gardenContext = {};
+                this.chatContainers = {
+                    advisor: document.getElementById('chatMessages'),
+                    calculator: document.getElementById('calculatorChatMessages'),
+                    fertilizer: document.getElementById('fertilizerChatMessages')
+                };
+                
+                this.initializeChats();
+            }
+            
+            /**
+             * Initialize all chat containers with conversation history
+             */
+            initializeChats() {
+                for (const page in this.chatContainers) {
+                    this.updateChatContainer(page);
+                }
+            }
+            
+            /**
+             * Update a specific chat container with current conversation history
+             * @param {string} page - Page identifier for the chat container
+             */
+            updateChatContainer(page) {
+                const container = this.chatContainers[page];
+                if (!container) return;
+                
+                // Clear container and repopulate with conversation history
+                container.innerHTML = '';
+                this.conversationHistory.forEach(msg => {
+                    this.addMessageToContainer(container, msg.text, msg.sender);
+                });
+                
+                // Scroll to bottom to show latest messages
+                container.scrollTop = container.scrollHeight;
+            }
+            
+            /**
+             * Add a message bubble to a chat container
+             * @param {HTMLElement} container - Chat container element
+             * @param {string} text - Message text content
+             * @param {string} sender - Message sender ('user' or 'ai')
+             */
+            addMessageToContainer(container, text, sender) {
+                const bubble = document.createElement("div");
+                bubble.classList.add("chat-bubble");
+                bubble.classList.add(sender === "user" ? "user-bubble" : "ai-bubble");
+                bubble.textContent = text;
+                container.appendChild(bubble);
+            }
+            
+            /**
+             * Add a new message to conversation history and update all chat containers
+             * @param {string} text - Message text content
+             * @param {string} sender - Message sender ('user' or 'ai')
+             */
+            addMessage(text, sender) {
+                // Add to conversation history with timestamp
+                this.conversationHistory.push({
+                    text: text,
+                    sender: sender,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Update all chat containers
+                for (const page in this.chatContainers) {
+                    this.updateChatContainer(page);
+                }
+                
+                // Save conversation to localStorage for persistence
+                this.saveConversation();
+            }
+            
+            /**
+             * Add 'thinking' message to all chat containers while processing
+             * @returns {string} Identifier for the thinking message
+             */
+            addThinkingMessage() {
+                for (const page in this.chatContainers) {
+                    const container = this.chatContainers[page];
+                    const thinkingBubble = document.createElement("div");
+                    thinkingBubble.classList.add("chat-bubble", "ai-bubble", "ai-thinking");
+                    thinkingBubble.id = `thinking-bubble-${page}`;
+                    thinkingBubble.textContent = "Analyzing your request...";
+                    container.appendChild(thinkingBubble);
+                    container.scrollTop = container.scrollHeight;
+                }
+                
+                return `thinking-bubble`;
+            }
+            
+            /**
+             * Remove thinking message from all chat containers
+             */
+            removeThinkingMessage() {
+                for (const page in this.chatContainers) {
+                    const thinkingBubble = document.getElementById(`thinking-bubble-${page}`);
+                    if (thinkingBubble) {
+                        thinkingBubble.remove();
+                    }
+                }
+            }
+            
+            /**
+             * Set garden context for more personalized AI responses
+             * @param {Object} context - Garden information object
+             */
+            setGardenContext(context) {
+                this.gardenContext = { ...this.gardenContext, ...context };
+            }
+            
+            /**
+             * Generate AI response based on user message and context
+             * @param {string} message - User's message text
+             * @returns {string} AI-generated response
+             */
+            generateAIResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                // Context-aware responses based on garden data
+                if (this.gardenContext.gardenSize) {
+                    if (this.gardenContext.gardenSize < 5) {
+                        if (lowerMessage.includes('small') || lowerMessage.includes('space')) {
+                            return "For small gardens like yours, I recommend vertical gardening with trellises for cucumbers and beans. Container gardening with herbs, cherry tomatoes, and leafy greens works perfectly in limited space. Consider stacking planters to maximize your growing area.";
+                        }
+                    }
+                    if (this.gardenContext.gardenSize > 15) {
+                        if (lowerMessage.includes('large') || lowerMessage.includes('big')) {
+                            return "With your spacious garden, you can implement crop rotation zones. Dedicate areas for seasonal vegetables, perennial herbs, and even consider adding fruit bushes or dwarf trees. This approach helps maintain soil health and reduces pest problems.";
+                        }
+                    }
+                }
+
+                // Water-related questions
+                if (lowerMessage.includes('water') || lowerMessage.includes('irrigat') || lowerMessage.includes('hydrat')) {
+                    const waterTips = [
+                        "Water deeply but less frequently to encourage strong root growth. Most vegetables need 1-2 inches of water per week, either from rainfall or irrigation. Early morning watering reduces evaporation and prevents fungal diseases.",
+                        "Consider installing a drip irrigation system or soaker hoses for more efficient watering. These deliver water directly to plant roots with minimal evaporation. Mulching around plants also helps retain soil moisture.",
+                        "The finger test is reliable: insert your finger 2 inches into the soil. If it's dry, it's time to water. Different plants have different needs - leafy greens prefer consistent moisture while herbs like drier conditions."
+                    ];
+                    return waterTips[Math.floor(Math.random() * waterTips.length)];
+                }
+
+                // Soil and compost questions
+                if (lowerMessage.includes('soil') || lowerMessage.includes('compost') || lowerMessage.includes('dirt') || lowerMessage.includes('earth')) {
+                    const soilTips = [
+                        "Healthy soil is your garden's foundation. Add 2-3 inches of compost annually to improve texture and nutrient content. Consider getting a soil test every 2-3 years to check pH and nutrient levels - most vegetables prefer slightly acidic soil (6.0-6.8).",
+                        "Composting kitchen scraps and yard waste creates rich organic matter for your garden. Turn your compost pile regularly to speed up decomposition. Well-rotted compost should be dark, crumbly, and smell earthy.",
+                        "Different plants have different soil preferences. Root vegetables like loose, sandy soil, while heavy feeders like tomatoes prefer rich, moisture-retentive soil. Amend your soil based on what you're growing."
+                    ];
+                    return soilTips[Math.floor(Math.random() * soilTips.length)];
+                }
+
+                // Pest control questions
+                if (lowerMessage.includes('pest') || lowerMessage.includes('bug') || lowerMessage.includes('insect') || lowerMessage.includes('aphid')) {
+                    const pestTips = [
+                        "Integrated Pest Management (IPM) is the most effective approach. Start with prevention: healthy plants resist pests better. Use physical barriers like row covers, encourage beneficial insects, and only use organic pesticides as a last resort.",
+                        "Companion planting can naturally deter pests. Marigolds repel nematodes, basil deters flies and mosquitoes, and garlic planted near roses helps prevent aphids. Diversity in your garden creates a more balanced ecosystem.",
+                        "Regular monitoring is key to pest control. Check plants weekly for early signs of damage. Hand-pick larger pests, use insecticidal soap for soft-bodied insects, and neem oil as a broader organic solution."
+                    ];
+                    return pestTips[Math.floor(Math.random() * pestTips.length)];
+                }
+
+                // Sunlight and planting questions
+                if (lowerMessage.includes('sun') || lowerMessage.includes('light') || lowerMessage.includes('shade') || lowerMessage.includes('plant')) {
+                    const plantingTips = [
+                        "Most fruiting vegetables need 6-8 hours of direct sunlight daily. Leafy greens can tolerate 4-6 hours. Observe sun patterns in your garden through the seasons - some areas might be sunnier in summer than spring.",
+                        "Succession planting extends your harvest. Plant quick-growing crops like radishes and lettuce every 2-3 weeks. As one crop finishes, another is ready to take its place. This works especially well in small gardens.",
+                        "Consider your local frost dates and microclimate. Urban gardens often have longer growing seasons than rural areas. Use season extenders like cold frames or row covers to protect plants from early frosts."
+                    ];
+                    return plantingTips[Math.floor(Math.random() * plantingTips.length)];
+                }
+
+                // Fertilizer and nutrient questions
+                if (lowerMessage.includes('fertiliz') || lowerMessage.includes('nutrient') || lowerMessage.includes('feed') || lowerMessage.includes('nutrient')) {
+                    const fertilizerTips = [
+                        "Organic fertilizers feed both plants and soil life. Compost tea provides quick nutrients, while slow-release options like bone meal and kelp meal provide sustained nutrition. Always test soil before adding fertilizers.",
+                        "Different plants have different nutrient needs. Heavy feeders like corn and tomatoes benefit from side-dressing with compost when they start flowering. Light feeders like herbs need minimal additional fertilization.",
+                        "Over-fertilization can harm plants and the environment. Symptoms include burned leaf edges, stunted growth, or excessive leafy growth with little fruit production. When in doubt, use less rather than more."
+                    ];
+                    return fertilizerTips[Math.floor(Math.random() * fertilizerTips.length)];
+                }
+
+                // Harvest and maintenance questions
+                if (lowerMessage.includes('harvest') || lowerMessage.includes('pick') || lowerMessage.includes('maintain') || lowerMessage.includes('care')) {
+                    const harvestTips = [
+                        "Harvest in the morning when plants are hydrated and temperatures are cool. Regular harvesting encourages continued production - especially for crops like beans, zucchini, and leafy greens.",
+                        "Use clean, sharp tools for harvesting to prevent damaging plants. Different vegetables have different indicators of ripeness: tomatoes should be fully colored but firm, while zucchini are best when small and tender.",
+                        "Keep a garden journal to track planting dates, varieties, and observations. This valuable record helps you learn from experience and make better decisions each season."
+                    ];
+                    return harvestTips[Math.floor(Math.random() * harvestTips.length)];
+                }
+
+                // General gardening advice with context awareness
+                const generalTips = [
+                    "Start with easy-to-grow vegetables like lettuce, radishes, and bush beans to build confidence. These crops mature quickly and are relatively trouble-free.",
+                    "Mulch around plants with straw, leaves, or grass clippings to conserve moisture, suppress weeds, and regulate soil temperature. Organic mulches also break down to improve soil structure.",
+                    "Practice crop rotation each year to prevent soil-borne diseases and nutrient depletion. Avoid planting the same family of vegetables in the same spot year after year.",
+                    "Learn to identify common garden problems early. Yellowing leaves might indicate nutrient deficiencies, while holes in leaves could signal pest issues. Quick intervention often prevents major problems.",
+                    "Don't be discouraged by failures - every gardener experiences them. Each mistake is a learning opportunity that makes you a better gardener in the long run."
+                ];
+
+                return generalTips[Math.floor(Math.random() * generalTips.length)];
+            }
+            
+            /**
+             * Save conversation history to localStorage
+             */
+            saveConversation() {
+                localStorage.setItem('aiConversation', JSON.stringify(this.conversationHistory));
+            }
+            
+            /**
+             * Load conversation history from localStorage
+             */
+            loadConversation() {
+                const saved = localStorage.getItem('aiConversation');
+                if (saved) {
+                    this.conversationHistory = JSON.parse(saved);
+                    this.initializeChats();
+                }
+            }
+            
+            /**
+             * Clear conversation history
+             */
+            clearConversation() {
+                this.conversationHistory = [];
+                this.initializeChats();
+                localStorage.removeItem('aiConversation');
+            }
+        }
+
+        // ===== AI ASSISTANT INITIALIZATION =====
+        // Initialize AI Assistant and load any saved conversation
+        const aiAssistant = new AIAssistant();
+        aiAssistant.loadConversation();
+
+        // ===== CHAT HANDLER SETUP =====
+        /**
+         * Set up chat message handlers for a specific page
+         * @param {string} page - Page identifier
+         * @param {string} inputId - ID of the message input field
+         * @param {string} buttonId - ID of the send button
+         */
+        function setupChatHandlers(page, inputId, buttonId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+            
+            if (!input || !button) return;
+            
+            // Send message on button click
+            button.addEventListener('click', () => {
+                const message = input.value.trim();
+                if (message) {
+                    // Add user message to conversation
+                    aiAssistant.addMessage(message, "user");
+                    input.value = "";
+                    
+                    // Show AI thinking indicator
+                    const thinkingId = aiAssistant.addThinkingMessage();
+                    
+                    // Simulate AI processing with random delay
+                    setTimeout(() => {
+                        aiAssistant.removeThinkingMessage();
+                        const response = aiAssistant.generateAIResponse(message);
+                        aiAssistant.addMessage(response, "ai");
+                    }, 1500 + Math.random() * 1000);
+                }
+            });
+            
+            // Allow sending message with Enter key
+            input.addEventListener('keypress', (e) => {
+                if (e.key === "Enter") {
+                    button.click();
+                }
+            });
+        }
+
+        // Set up chat handlers for all application pages
+        setupChatHandlers('advisor', 'userMessage', 'sendMessage');
+        setupChatHandlers('calculator', 'calculatorUserMessage', 'calculatorSendMessage');
+        setupChatHandlers('fertilizer', 'fertilizerUserMessage', 'fertilizerSendMessage');
+
+        // ===== CROP ADVISOR FUNCTIONALITY =====
+        const form = document.getElementById("gardenForm");
+        const output = document.getElementById("output");
+
+        // Handle garden form submission
+        form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
+            // Collect form data
+            const gardenName = document.getElementById("gardenName").value;
             const gardenSize = parseFloat(document.getElementById("gardenSize").value);
             const sunlightHours = parseFloat(document.getElementById("sunlightHours").value);
             const waterAvailable = parseFloat(document.getElementById("waterAvailable").value);
-            const season = document.getElementById("season").value.toLowerCase();
-            const pestProblem = document.getElementById("pestProblem").value.toLowerCase();
+            const season = document.getElementById("season").value;
+            const pestProblem = document.getElementById("pestProblem").value;
 
-            if (isNaN(gardenSize) || gardenSize <= 0) { alert("Enter valid garden size."); return; }
-            if (isNaN(sunlightHours) || sunlightHours < 0 || sunlightHours > 24) { alert("Sunlight 0-24."); return; }
-            if (isNaN(waterAvailable) || waterAvailable < 0) { alert("Enter valid water."); return; }
-            if (!["summer","winter"].includes(season)) { alert("Season must be summer/winter."); return; }
-            if (!["yes","no"].includes(pestProblem)) { alert("Pest yes/no."); return; }
+            // Store context for AI chat responses
+            aiAssistant.setGardenContext({ gardenName, gardenSize, sunlightHours, waterAvailable, season, pestProblem });
 
+            // Generate crop recommendations based on garden characteristics
             let recommendedCrops = "";
-            if (gardenSize < 5) recommendedCrops = "Herbs and leafy greens";
-            else if (gardenSize >= 5 && sunlightHours >= 6) recommendedCrops = "Tomatoes, carrots, spinach";
-            else recommendedCrops = "Root vegetables and shade-tolerant crops";
+            if (gardenSize < 5) {
+                recommendedCrops = "Herbs (basil, mint, parsley) and leafy greens (lettuce, spinach)";
+            } else if (gardenSize >= 5 && sunlightHours >= 6) {
+                recommendedCrops = "Tomatoes, peppers, carrots, spinach, beans";
+            } else {
+                recommendedCrops = "Root vegetables (potatoes, beets) and shade-tolerant crops (kale, Swiss chard)";
+            }
 
-            if (waterAvailable < 10) recommendedCrops +=
-                "<br><em>Tip:</em> Water is low—choose drought-tolerant herbs: <strong>rosemary</strong>, <strong>thyme</strong>, <strong>oregano</strong>.";
-            else if (waterAvailable > 30) recommendedCrops +=
-                "<br><em>Tip:</em> Plenty of water—consider: <strong>lettuce</strong>, <strong>spinach</strong>, <strong>cucumbers</strong>.";
+            // Generate context-specific tips
+            let waterTips = "";
+            if (waterAvailable < 10) {
+                waterTips = "<br><strong>Water-saving tip:</strong> Choose drought-tolerant herbs like rosemary, thyme, and oregano.";
+            } else if (waterAvailable > 30) {
+                waterTips = "<br><strong>Water tip:</strong> With plenty of water, consider lettuce, spinach, and cucumbers.";
+            }
 
             let pestTips = "";
-            if (pestProblem === "yes") pestTips = "<br>Pest control: neem oil, companion planting.";
+            if (pestProblem === "yes") {
+                pestTips = "<br><strong>Pest control:</strong> Use neem oil, companion planting with marigolds, or physical barriers.";
+            }
 
-            const generalTips = "<br>Water & compost: water regularly, add organic compost.";
+            const generalTips = "<br><strong>General advice:</strong> Water consistently, add organic compost, and rotate crops annually.";
 
-            document.getElementById("output").innerHTML = `
-                <strong>Recommended Crops:</strong> ${recommendedCrops}
-                ${pestTips}
-                ${generalTips}
+            // Display recommendations
+            output.innerHTML = `
+                <h3>Your Garden Recommendations</h3>
+                <p><strong>Recommended Crops:</strong> ${recommendedCrops}</p>
+                <p>${waterTips}${pestTips}${generalTips}</p>
             `;
+
+            // Add user message to AI chat
+            aiAssistant.addMessage(`My garden: ${gardenSize}m², ${sunlightHours}h sun, ${waterAvailable}L water, ${season}, pests: ${pestProblem}`, "user");
+
+            // Simulate AI analysis with delay
+            const thinkingId = aiAssistant.addThinkingMessage();
+            
+            setTimeout(() => {
+                aiAssistant.removeThinkingMessage();
+                const response = aiAssistant.generateAIResponse(
+                    `Analyze this garden: ${gardenSize}m², ${sunlightHours}h sun, ${waterAvailable}L water, ${season} season, pests: ${pestProblem}`
+                );
+                aiAssistant.addMessage(response, "ai");
+            }, 2000);
         });
+
+        // ===== APPLICATION STARTUP =====
+        // Initialize statistics when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatistics();
+            
+            // Add event listeners for statistics controls
+            document.getElementById('sortBy').addEventListener('change', updateStatistics);
+            document.getElementById('filterBy').addEventListener('change', updateStatistics);
+        });
+
+        // Update UI based on authentication state on page load
+        userManager.updateUI();
     </script>
 </body>
 </html>
